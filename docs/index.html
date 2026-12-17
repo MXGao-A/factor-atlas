@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Factor Atlas · Equity Research</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap bar"><div class="brand"><i></i>Factor Atlas</div><nav><button class="active" id="lab">Factor lab</button><button id="journal">Experiments <small id="number">0</small></button><button id="methods">Methodology</button></nav><button id="source"><b class="dot"></b><span id="dataset">Synthetic data</span> ⌄</button></div></header>
+<main class="wrap">
+<div class="heading"><div><div id="dates" class="over"></div><h1 id="name">Quality momentum</h1></div><div class="actions"><button id="export">↓ &nbsp; Export CSV</button><button id="save">＋ &nbsp; Save run</button></div></div>
+<div class="layout"><article>
+<section class="performance"><div class="metrics" id="metrics"></div>
+<div class="plothead"><h2 id="ptitle">Growth of $100</h2><div class="switch" id="plot"><button class="active">Equity</button><button>Drawdown</button><button>Rank IC</button></div></div>
+<div class="legend" id="legend"></div><div class="plot"><canvas id="curve" aria-label="Monthly backtest series"></canvas><output hidden></output></div>
+<div class="foot" id="foot"></div></section>
+<div class="lower"><section><h2>Quintile returns</h2><p>Mean monthly return, before costs</p><div class="bars" id="bars"></div></section><section><h2>Trading costs</h2><p>Annualized net return by one-way fee</p><div id="stress"></div></section></div>
+</article>
+<aside><section class="control"><div class="plothead"><h2>Model settings</h2><button class="link" id="reset">Reset</button></div>
+<form id="config"><label>Factor preset<select id="preset"></select></label>
+<label>Signal formula<textarea id="formula" maxlength="180" required spellcheck="false"></textarea></label><div class="tokens" id="tokens"></div>
+<label>Universe<select id="size"><option value="All">All market caps</option><option>Large</option><option>Mid</option><option>Small</option></select></label>
+<div class="pair"><label>Top bucket<select id="top"><option>10%</option><option selected>20%</option><option>30%</option><option>50%</option></select></label><label>Fee (bps)<input required id="cost" type="number" value="10" min="0" max="200" step="0.5"></label></div>
+<label>Lookback<select id="months"><option value="0">Full history</option><option value="60">Last 5 years</option><option value="36">Last 3 years</option><option value="12">Last year</option></select></label>
+<div role="alert" id="error"></div><button class="primary">Run backtest <span>→</span></button></form></section>
+<section class="mini"><h2>Research queue</h2><p>Explore a new factor mix or load a daily research report.</p><button id="queue">Review candidates ↗</button></section></aside></div>
+<footer>Factor Atlas &nbsp; / &nbsp; Research only. Results are hypothetical. <a href="https://github.com/MXGao-A/factor-atlas" target="_blank" rel="noopener">GitHub ↗</a></footer></main>
+<dialog><div class="plothead"><h2 id="dtitle"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog><div id="toast" role="status" hidden></div>
+<script type="module" src="app.mjs"></script></body></html>
